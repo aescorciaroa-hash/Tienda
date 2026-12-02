@@ -1,0 +1,279 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Sistema visual estilo CopiwayPRO (en azul)
+ * - Primario cobalto, bloques "tinta" azul marino con acento celeste.
+ * - Superficies claras, bordes de 1px suaves, sombras muy ligeras.
+ * - Títulos en Manrope (800), texto en Inter.
+ */
+
+@theme inline {
+    --font-heading: "Inter", var(--font-sans);
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+    --color-ink: var(--ink);
+    --color-ink-foreground: var(--ink-foreground);
+    --color-lime: var(--lime);
+    --color-lime-foreground: var(--lime-foreground);
+    --color-lime-ink: var(--lime-ink);
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+    --color-info: var(--info);
+
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+
+    --shadow-soft: var(--shadow-soft-value);
+    --shadow-lift: var(--shadow-lift-value);
+}
+
+:root {
+    --background: #F8F8F7;
+    --foreground: #111827;
+    --card: #FFFFFF;
+    --card-foreground: #111827;
+    --popover: #FFFFFF;
+    --popover-foreground: #111827;
+    --primary: #2563EB;
+    --primary-foreground: #FFFFFF;
+    --secondary: #F3F4F6;
+    --secondary-foreground: #111827;
+    --muted: #F3F4F6;
+    --muted-foreground: #6B7280;
+    --accent: #EFF6FF;
+    --accent-foreground: #1D4ED8;
+    --destructive: #DC2626;
+    --destructive-foreground: #FFFFFF;
+    --border: #EEEFF1;
+    --input: #E5E7EB;
+    --ring: #2563EB;
+
+    --ink: #EEF3FB;
+    --ink-foreground: #111827;
+    --ink-glow-a: 16%;
+    --ink-glow-b: 10%;
+    --ink-corner: #DBEAFE;
+    --lime: #2563EB;
+    --lime-foreground: #FFFFFF;
+    --lime-ink: #2563EB;
+    --success: #0A7CC2;
+    --warning: #B45309;
+    --info: #1E40AF;
+
+    --chart-1: #2563EB;
+    --chart-2: #60A5FA;
+    --chart-3: #0A7CC2;
+    --chart-4: #1E40AF;
+    --chart-5: #93C5FD;
+
+    --radius: 0.75rem;
+
+    --shadow-soft-value: 0 1px 2px rgb(16 24 40 / 0.04);
+    --shadow-lift-value: 0 20px 40px -16px rgb(16 24 40 / 0.18);
+
+    --sidebar: #FFFFFF;
+    --sidebar-foreground: #111827;
+    --sidebar-primary: #2563EB;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #F9FAFB;
+    --sidebar-accent-foreground: #111827;
+    --sidebar-border: #F3F4F6;
+    --sidebar-ring: #2563EB;
+}
+
+.dark {
+    --background: #0C0A09;
+    --foreground: #FAFAF9;
+    --card: #151515;
+    --card-foreground: #FAFAF9;
+    --popover: #1A1A1A;
+    --popover-foreground: #FAFAF9;
+    --primary: #3B82F6;
+    --primary-foreground: #FFFFFF;
+    --secondary: #1C1917;
+    --secondary-foreground: #FAFAF9;
+    --muted: #1C1917;
+    --muted-foreground: #A8A29E;
+    --accent: #172554;
+    --accent-foreground: #BFDBFE;
+    --destructive: #F07A7A;
+    --destructive-foreground: #1A0606;
+    --border: #292524;
+    --input: #2E2A27;
+    --ring: #3B82F6;
+
+    --ink: #151515;
+    --ink-foreground: #FFFFFF;
+    --ink-glow-a: 30%;
+    --ink-glow-b: 14%;
+    --ink-corner: #0B1A3D;
+    --lime: #3B82F6;
+    --lime-foreground: #FFFFFF;
+    --lime-ink: #60A5FA;
+    --success: #5CC3F2;
+    --warning: #F0B84A;
+    --info: #93C5FD;
+
+    --chart-1: #3B82F6;
+    --chart-2: #93C5FD;
+    --chart-3: #5CC3F2;
+    --chart-4: #BFDBFE;
+    --chart-5: #1D4ED8;
+
+    --shadow-soft-value: 0 1px 2px rgb(0 0 0 / 0.30);
+    --shadow-lift-value: 0 24px 48px -20px rgb(0 0 0 / 0.70);
+
+    --sidebar: #151515;
+    --sidebar-foreground: #FAFAF9;
+    --sidebar-primary: #3B82F6;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #1C1917;
+    --sidebar-accent-foreground: #FAFAF9;
+    --sidebar-border: #292524;
+    --sidebar-ring: #3B82F6;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  html {
+    @apply font-sans;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--lime) 70%, transparent);
+    color: var(--lime-foreground);
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.6;
+    cursor: pointer;
+  }
+  .dark input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+  }
+  /* Sin flechas en los campos numéricos (se ven anticuadas) */
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+}
+
+@layer utilities {
+  .hide-scrollbar {
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .thin-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  /* Patrón de puntos sutil para fondos decorativos */
+  .bg-dots {
+    background-image: radial-gradient(color-mix(in oklab, var(--foreground) 14%, transparent) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  /* Secciones que se funden con el fondo de la página (sin bordes rectos entre secciones) */
+  .bg-fade-ink {
+    background-image: linear-gradient(to bottom, var(--background), var(--ink) 180px, var(--ink) calc(100% - 180px), var(--background));
+  }
+  .bg-fade-ink-top {
+    background-image: linear-gradient(to bottom, var(--background), var(--ink) 160px);
+  }
+  .bg-fade-muted {
+    --tono: color-mix(in oklab, var(--muted) 65%, var(--background));
+    background-image: linear-gradient(to bottom, var(--background), var(--tono) 180px, var(--tono) calc(100% - 180px), var(--background));
+  }
+  /* Desvanecen una capa decorativa hacia los bordes de la sección */
+  .mask-fade-y {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 180px, #000 calc(100% - 180px), transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 180px, #000 calc(100% - 180px), transparent);
+  }
+  .mask-fade-t {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 160px);
+    mask-image: linear-gradient(to bottom, transparent, #000 160px);
+  }
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  }
+  /* Grano / brillo para los bloques "tinta" */
+  .ink-glow {
+    background-image:
+      radial-gradient(60% 70% at 0% 100%, color-mix(in oklab, #2563EB var(--ink-glow-a), transparent) 0%, transparent 70%),
+      radial-gradient(40% 50% at 70% 0%, color-mix(in oklab, #3B82F6 var(--ink-glow-b), transparent) 0%, transparent 70%),
+      linear-gradient(135deg, transparent 45%, color-mix(in oklab, var(--ink-corner) 85%, transparent) 100%);
+  }
+}
+
+@media print {
+  #root {
+    display: none !important;
+  }
+}
+
+/* Barras de desplazamiento ocultas en toda la app (se sigue pudiendo desplazar con rueda, dedo o teclado) */
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}

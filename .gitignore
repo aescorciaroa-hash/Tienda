@@ -1,0 +1,16 @@
+# Dependencias y compilados
+node_modules/
+dist/
+build/
+coverage/
+
+# Variables de entorno (contraseñas y llaves): nunca se suben
+.env
+.env.*
+!.env.example
+
+# Sistema y registros
+.DS_Store
+Thumbs.db
+*.log
+~$*
