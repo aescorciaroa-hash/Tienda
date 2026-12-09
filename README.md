@@ -65,3 +65,22 @@ Abre http://localhost:3000. La primera vez que arranca el backend se crean:
 | GET / POST | /api/proveedores, POST /api/proveedores/:id/movimientos | admin |
 | GET / POST / PUT / DELETE | /api/usuarios | admin |
 | GET | /api/caja | admin |
+
+## Publicar en Hostinger (se actualiza solo con cada push a GitHub)
+
+El backend sirve también la web compilada, así que es **una sola app Node.js**.
+
+1. **Base de datos**: crea un clúster gratis en MongoDB Atlas, copia la cadena `mongodb+srv://...`
+   y en Atlas → Network Access permite `0.0.0.0/0` (Hostinger no tiene IP fija para Node).
+2. hPanel → **Sitios web → Web Apps → Crear / Importar desde GitHub**, autoriza GitHub y elige
+   el repositorio `Tienda` y la rama que publicas (ej. `main`).
+3. Configuración de compilación:
+   - Framework: **Express** (u "Otro")
+   - Versión de Node: **22**
+   - Directorio raíz: `/` (la raíz del repo)
+   - Comando de build: `npm run build`
+   - Archivo de entrada / comando de inicio: `backend/server.js` / `npm start`
+4. Variables de entorno (las mismas de `backend/.env.example`, sin `PORT`):
+   `MONGODB_URI`, `JWT_SECRET`, `SUPERADMIN_USUARIO`, `SUPERADMIN_CLAVE`, `TRUST_PROXY=1`
+   y, si las usas, las de Wompi y Turnstile.
+5. Despliega y conecta el dominio. Desde ahí, cada `git push` a esa rama vuelve a desplegar solo.

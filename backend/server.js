@@ -87,6 +87,22 @@ app.use('/api/proveedores', soloAdmin, require('./rutas/proveedor'));
 app.use('/api/usuarios', soloAdmin, require('./rutas/usuario'));
 app.use('/api/caja', soloAdmin, require('./rutas/caja'));
 
+// Ruta de la API que no existe -> 404 en JSON (no la página web)
+app.use('/api', (req, res) => res.status(404).json({ error: 'Ruta no encontrada' }));
+
+// En producción (Hostinger) el mismo servidor entrega la página web compilada (frontend/dist)
+const path = require('path');
+const fs = require('fs');
+const carpetaWeb = path.join(__dirname, '..', 'frontend', 'dist');
+if (fs.existsSync(carpetaWeb)) {
+  app.use(express.static(carpetaWeb, { index: false, maxAge: '7d' }));
+  app.use((req, res, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+    res.set('Cache-Control', 'no-cache');
+    res.sendFile(path.join(carpetaWeb, 'index.html'));
+  });
+}
+
 // Traduce el primer error de validación de Mongoose a un mensaje claro para el usuario
 const NOMBRES_CAMPOS = {
   name: 'nombre', price: 'precio', cost: 'costo', quantity: 'stock', amount: 'monto',
