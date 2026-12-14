@@ -5,7 +5,6 @@ require('dotenv').config();
 
 const { verificarToken, permitir } = require('./middleware/auth');
 const { crearSuperadmin } = require('./controladores/auth');
-const migrarAMultitienda = require('./migracion');
 const { crearPlanesIniciales } = require('./servicios/planes');
 
 const app = express();
@@ -13,18 +12,6 @@ const app = express();
 if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY) || process.env.TRUST_PROXY);
 app.use(cors());
 app.use(express.json({ limit: '1mb' })); // 1mb: el logo de la tienda viaja como imagen en texto
-
-// Las tiendas creadas antes de existir los planes quedan en el plan más completo (sin perder funciones)
-async function asignarPlanATiendasAntiguas() {
-  const Tienda = require('./modelos/Tienda');
-  const Plan = require('./modelos/Plan');
-  const sinPlan = await Tienda.countDocuments({ planId: { $exists: false } });
-  if (!sinPlan) return;
-  const plan = await Plan.findOne({ activo: true }).sort({ precioMensual: -1 });
-  if (!plan) return;
-  await Tienda.updateMany({ planId: { $exists: false } }, { $set: { planId: plan._id } });
-  console.log(`Migración: ${sinPlan} tienda(s) sin plan quedaron en el plan ${plan.nombre}`);
-}
 
 // Conexión a la base de datos. Si falla (ej. Atlas no autoriza la IP de este equipo),
 // se explica el motivo y se reintenta sola cada 15 segundos, sin reiniciar el servidor.
@@ -36,9 +23,7 @@ async function conectar() {
     await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/Tienda', { serverSelectionTimeoutMS: 10000 });
     console.log('Conectado a MongoDB');
     if (!preparado) {
-      await migrarAMultitienda();
       await crearPlanesIniciales();
-      await asignarPlanATiendasAntiguas();
       await crearSuperadmin();
       preparado = true;
     }
