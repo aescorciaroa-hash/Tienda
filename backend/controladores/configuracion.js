@@ -1,4 +1,5 @@
 const servicio = require('../servicios/configuracion');
+const atomico = require('../servicios/atomico');
 const Tienda = require('../modelos/Tienda');
 const { tiendaActual } = require('../tenant');
 const { validarImagen } = require('../servicios/imagen');
@@ -66,9 +67,13 @@ exports.actualizarConfiguracion = async (req, res) => {
     }
   }
 
-  const config = await servicio.actualizar(b);
-  if (Object.keys(cambiosTienda).length) {
-    await Tienda.findByIdAndUpdate(tiendaActual(), cambiosTienda, { runValidators: true });
-  }
+  const config = await atomico(async () => {
+    const actualizada = await servicio.actualizar(b);
+    if (Object.keys(cambiosTienda).length) {
+      const tienda = await Tienda.findByIdAndUpdate(tiendaActual(), cambiosTienda, { runValidators: true });
+      if (!tienda) throw Object.assign(new Error('Tienda no encontrada'), { status: 404 });
+    }
+    return actualizada;
+  });
   res.json({ ...config.toJSON(), ...(await datosTienda()) });
 };

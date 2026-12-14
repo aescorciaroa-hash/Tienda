@@ -196,12 +196,11 @@ function ProveedorDialog({ open, proveedor, onClose }: { open: boolean; proveedo
     if (open) setDatos({ name: proveedor?.name ?? '', telefono: proveedor?.telefono ?? '', notas: proveedor?.notas ?? '' });
   }
 
-  const guardar = (e: React.FormEvent) => {
+  const guardar = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!datos.name.trim()) return;
-    if (proveedor) updateSupplier(proveedor.id, datos);
-    else addSupplier(datos);
-    onClose();
+    const ok = proveedor ? await updateSupplier(proveedor.id, datos) : await addSupplier(datos);
+    if (ok) onClose();
   };
 
   return (
@@ -255,11 +254,10 @@ function CompraDialog({ proveedor, onClose }: { proveedor: SupplierDebt | null; 
   }
 
   const valor = Number(monto) || 0;
-  const guardar = (e: React.FormEvent) => {
+  const guardar = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!proveedor || !(valor > 0)) return;
-    addSupplierPurchase(proveedor.id, valor, descripcion.trim());
-    onClose();
+    if (await addSupplierPurchase(proveedor.id, valor, descripcion.trim())) onClose();
   };
 
   return (

@@ -1,4 +1,5 @@
 const servicio = require('../servicios/proveedor');
+const atomico = require('../servicios/atomico');
 
 exports.obtenerProveedores = async (req, res) => {
   res.json(await servicio.listar());
@@ -15,7 +16,7 @@ exports.crearProveedor = async (req, res) => {
 exports.registrarCompra = async (req, res) => {
   const monto = Number(req.body.amount);
   if (!(monto > 0)) return res.status(400).json({ error: 'Escribe el valor de la compra' });
-  const proveedor = await servicio.registrarCompra(req.params.id, monto, String(req.body.descripcion || '').trim());
+  const proveedor = await atomico(async () => servicio.registrarCompra(req.params.id, monto, String(req.body.descripcion || '').trim()));
   if (!proveedor) return res.status(404).json({ error: 'Proveedor no encontrado' });
   res.json(proveedor);
 };

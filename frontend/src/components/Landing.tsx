@@ -13,6 +13,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { motion } from 'motion/react';
 import { toast } from 'sonner';
 import { ThemeToggle } from './ThemeToggle';
+import Asistente from './Asistente';
 import DemoSistema from './DemoSistema';
 import { BrandMark, IconTile, Field } from '@/components/ui/kit';
 import { cn } from '@/lib/utils';
@@ -111,17 +112,32 @@ export default function Landing({ onLoginClick, onBuscarClick, onRegistro }: {
   const [subscribeOpen, setSubscribeOpen] = useState(false);
   const [subEmail, setSubEmail] = useState('');
 
-  const handleContact = (e: React.FormEvent) => {
+  const [enviando, setEnviando] = useState(false);
+  const enviarFormulario = async (ruta: string, datos: object) => {
+    if (enviando) return false;
+    setEnviando(true);
+    try {
+      await api.post(ruta, datos);
+      return true;
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : 'No se pudo guardar. Intenta de nuevo.');
+      return false;
+    } finally { setEnviando(false); }
+  };
+
+  const handleContact = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!await enviarFormulario('/publico/contacto', form)) return;
     const body = `${form.message}\n\n— ${form.name} (${form.email})`;
     window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Contacto desde la web - ' + form.name)}&body=${encodeURIComponent(body)}`;
-    toast.success('¡Gracias! Abrimos tu correo para enviar el mensaje.');
+    toast.success('Mensaje registrado. También puedes enviarlo por correo.');
     setForm({ name: '', email: '', message: '' });
     setContactOpen(false);
   };
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!await enviarFormulario('/publico/boletin', { email: subEmail })) return;
     toast.success('¡Gracias por suscribirte!');
     setSubEmail('');
     setSubscribeOpen(false);
@@ -133,6 +149,7 @@ export default function Landing({ onLoginClick, onBuscarClick, onRegistro }: {
     <div className="min-h-screen w-full overflow-x-hidden bg-background font-sans text-foreground">
 
       {/* 1. NAVBAR */}
+      <Asistente perfil="inicio" />
       <div className={cn('fixed top-3 z-50 flex w-full justify-center px-3 sm:top-5 sm:px-4', sobreFoto && 'dark')}>
         <div className="w-full max-w-7xl">
           <nav className={'flex h-16 items-center justify-between gap-2 rounded-full border pr-2 pl-3 shadow-[0_8px_32px_-12px_rgb(16_24_40/0.25)] backdrop-blur-md backdrop-saturate-150 transition-colors duration-300 sm:pl-4 ' +
@@ -473,7 +490,7 @@ export default function Landing({ onLoginClick, onBuscarClick, onRegistro }: {
           <form onSubmit={handleContact} className="flex flex-col gap-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Nombre" htmlFor="c-name">
-                <Input id="c-name" required autoFocus value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} placeholder="Tu nombre" />
+                <Input id="c-name" required maxLength={120} autoFocus value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} placeholder="Tu nombre" />
               </Field>
               <Field label="Correo" htmlFor="c-email">
                 <Input id="c-email" type="email" required value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} placeholder="tu@correo.com" />
@@ -481,14 +498,14 @@ export default function Landing({ onLoginClick, onBuscarClick, onRegistro }: {
             </div>
             <Field label="Mensaje" htmlFor="c-msg">
               <textarea
-                id="c-msg" required rows={5} value={form.message} onChange={e => setForm({ ...form, message: e.target.value })}
+                id="c-msg" required maxLength={3000} rows={5} value={form.message} onChange={e => setForm({ ...form, message: e.target.value })}
                 placeholder="Cuéntanos sobre tu negocio..."
                 className="w-full resize-none rounded-[18px] border border-input bg-muted/45 px-4 py-3 text-sm outline-none transition-all placeholder:text-muted-foreground/80 focus:border-primary focus:bg-card focus:ring-4 focus:ring-primary/15"
               />
             </Field>
             <DialogFooter className="mt-2">
               <DialogClose render={<Button type="button" variant="outline" />}>Cancelar</DialogClose>
-              <Button type="submit"><Send /> Enviar mensaje</Button>
+              <Button type="submit" disabled={enviando}><Send /> Enviar mensaje</Button>
             </DialogFooter>
           </form>
         </DialogContent>
@@ -507,7 +524,7 @@ export default function Landing({ onLoginClick, onBuscarClick, onRegistro }: {
             </Field>
             <DialogFooter className="mt-2">
               <DialogClose render={<Button type="button" variant="outline" />}>Cancelar</DialogClose>
-              <Button type="submit">Suscribirme</Button>
+              <Button type="submit" disabled={enviando}>Suscribirme</Button>
             </DialogFooter>
           </form>
         </DialogContent>

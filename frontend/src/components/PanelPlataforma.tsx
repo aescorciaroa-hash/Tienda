@@ -17,6 +17,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { BrandMark, EmptyState, Field, IconTile, MoneyInput, Pill, StatCard, SearchInput, todayLabel, formatoMiles, type Tone } from '@/components/ui/kit';
 import { UbicacionPicker, type Coordenadas } from '@/components/ui/ubicacion-picker';
 import { ThemeToggle } from './ThemeToggle';
+import Asistente from './Asistente';
 import { cn } from '@/lib/utils';
 
 const dinero = (n: number) => `$${n.toLocaleString('es-CO')}`;
@@ -107,6 +108,7 @@ export default function PanelPlataforma() {
           <BrandMark subtitle="Panel de la plataforma" className="flex-1" />
 
           <div className="flex items-center gap-1 rounded-2xl border border-input/60 bg-muted/80 p-1">
+            <Asistente perfil="superadmin" />
             <button type="button" onClick={cargar} title="Actualizar"
               className="flex size-9 items-center justify-center rounded-xl text-muted-foreground transition-all hover:bg-card hover:text-primary hover:shadow-sm md:size-10">
               <RefreshCw className={cn('size-[18px]', cargando && 'animate-spin')} />

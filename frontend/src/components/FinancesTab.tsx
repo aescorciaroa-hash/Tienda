@@ -43,17 +43,17 @@ export function FinancesTab() {
   const totalExpense = expenses.reduce((acc, curr) => acc + curr.amount, 0);
   const netProfit = totalIncome - totalExpense;
 
-  const handleAddTransaction = (e: React.FormEvent) => {
+  const handleAddTransaction = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newAmount || !newDesc) return;
 
-    addTransaction({
+    if (!await addTransaction({
       type: newType,
       category: newCategory,
       amount: Number(newAmount),
       description: newDesc,
       date: new Date().toISOString()
-    });
+    })) return;
 
     setNewAmount('');
     setNewDesc('');

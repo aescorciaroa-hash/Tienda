@@ -1,5 +1,6 @@
 const Usuario = require('../modelos/Usuario');
 const servicio = require('../servicios/caja');
+const atomico = require('../servicios/atomico');
 
 // GET /api/caja  -> { baseEfectivo }
 exports.obtenerCaja = async (req, res) => {
@@ -26,6 +27,6 @@ exports.cerrarCaja = async (req, res) => {
     return res.status(400).json({ error: 'La base no puede ser mayor que el efectivo contado' });
   }
   const quien = await Usuario.findById(req.usuario.id);
-  const cierre = await servicio.cerrar({ efectivoContado, nuevaBase, usuario: quien?.name });
+  const cierre = await atomico(() => servicio.cerrar({ efectivoContado, nuevaBase, usuario: quien?.name }));
   res.status(201).json(cierre);
 };

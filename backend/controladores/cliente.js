@@ -1,4 +1,5 @@
 const servicio = require('../servicios/cliente');
+const atomico = require('../servicios/atomico');
 const Usuario = require('../modelos/Usuario');
 const acceso = require('../servicios/acceso');
 
@@ -23,12 +24,12 @@ exports.crearCliente = async (req, res) => {
 // POST /api/fiados/clientes/:id  { productos: [{productId, quantity}], otros: [{name, quantity, price}], nota? }
 exports.fiar = async (req, res) => {
   const { productos, otros, nota } = req.body;
-  res.json(await servicio.fiar(req.params.id, { productos, otros, nota, usuario: await quien(req) }));
+  res.json(await atomico(async () => servicio.fiar(req.params.id, { productos, otros, nota, usuario: await quien(req) })));
 };
 
 // POST /api/clientes/:id/abonos  { amount }
 exports.abonar = async (req, res) => {
-  res.json(await servicio.abonar(req.params.id, req.body.amount, await quien(req)));
+  res.json(await atomico(async () => servicio.abonar(req.params.id, req.body.amount, await quien(req))));
 };
 
 // PUT /api/clientes/:id  { name, telefono? }
@@ -42,7 +43,7 @@ exports.actualizarCliente = async (req, res) => {
 
 // DELETE /api/clientes/:id
 exports.eliminarCliente = async (req, res) => {
-  const cliente = await servicio.eliminar(req.params.id);
+  const cliente = await atomico(async () => servicio.eliminar(req.params.id));
   if (!cliente) return res.status(404).json({ error: 'Cliente no encontrado' });
   res.json({ mensaje: 'Cliente eliminado' });
 };

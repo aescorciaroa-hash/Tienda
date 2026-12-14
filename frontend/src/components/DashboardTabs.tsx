@@ -19,6 +19,7 @@ import { toast } from 'sonner';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import FastSale from './FastSale';
 import { ThemeToggle } from './ThemeToggle';
+import Asistente from './Asistente';
 import { InventoryList } from './InventoryList';
 import { CustomersTab } from './CustomersTab';
 import { FinancesTab } from './FinancesTab';
@@ -106,11 +107,6 @@ export default function DashboardTabs() {
     .filter(t => t.type === 'income')
     .reduce((acc, t) => acc + t.amount, 0);
 
-  const totalExpense = state.transactions
-    .filter(t => t.type === 'expense')
-    .reduce((acc, t) => acc + t.amount, 0);
-
-  const netProfit = totalIncome - totalExpense;
 
   const totalCustomerDebt = state.customerDebts.reduce((acc, d) => acc + d.amount, 0);
   const totalSupplierDebt = state.supplierDebts.reduce((acc, d) => acc + d.amount, 0);
@@ -152,6 +148,7 @@ export default function DashboardTabs() {
 
   const firstName = state.currentUser?.name?.split(' ')[0] || 'Usuario';
   const roleLabel = state.currentUser?.role === 'admin' ? 'Administrador' : 'Empleado';
+  const asistente = <Asistente perfil={state.currentUser?.role === 'admin' ? 'admin' : 'employee'} fiados={state.config.moduloFiados} />;
 
   /* ================== MENÚ DE MÓDULOS ================== */
   if (mainView === 'menu') {
@@ -163,6 +160,7 @@ export default function DashboardTabs() {
           <header className="flex items-center justify-between rounded-full border border-border bg-card/80 py-2 pr-2 pl-3 shadow-soft backdrop-blur-xl">
             <BrandMark />
             <div className="flex items-center gap-2">
+              {asistente}
               <ThemeToggle />
               <Button variant="outline" onClick={() => logout()} className="text-destructive hover:text-destructive">
                 <LogOut /> <span className="hidden sm:inline">Salir</span>
@@ -216,7 +214,10 @@ export default function DashboardTabs() {
             <Eyebrow className="hidden sm:block">Caja · {todayLabel()}</Eyebrow>
             <h1 className="truncate font-heading text-lg font-black tracking-tight sm:text-xl">Punto de Venta</h1>
           </div>
-          <ThemeToggle />
+          <div className="flex items-center gap-2">
+            {asistente}
+            <ThemeToggle />
+          </div>
         </header>
         <div className="min-h-0 flex-1 overflow-hidden p-2 sm:p-4">
           <FastSale />
@@ -365,6 +366,7 @@ export default function DashboardTabs() {
                   </span>
                 </button>
               )}
+              {asistente}
               <ThemeToggle className="size-9 rounded-xl border-transparent bg-transparent shadow-none hover:bg-card hover:text-primary hover:shadow-sm md:size-10" />
             </div>
 
@@ -485,9 +487,9 @@ export default function DashboardTabs() {
 
               {/* KPIs */}
               <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
-                <StatCard label="Ingresos Brutos" value={`$${totalIncome.toLocaleString('es-CO')}`} icon={<TrendingUp />} tone="success" chip="+12.5%" />
+                <StatCard label="Ingresos Brutos" value={`$${totalIncome.toLocaleString('es-CO')}`} icon={<TrendingUp />} tone="success" />
                 <StatCard label="Transacciones Hoy" value={todayTransactions.length.toString()} icon={<Receipt />} tone="info" chip="Alta dem." chipTone="success" />
-                <StatCard label="Efectivo En Caja" value={`$${(state.baseEfectivo + netProfit).toLocaleString('es-CO')}`} icon={<WalletCards />} tone="primary" chip="Estimado" />
+                <StatCard label="Efectivo En Caja" value={`$${state.baseEfectivo.toLocaleString('es-CO')}`} icon={<WalletCards />} tone="primary" />
                 {fiadosActivo
                   ? <StatCard label="Cuentas X Cobrar" value={`$${totalCustomerDebt.toLocaleString('es-CO')}`} icon={<AlertTriangle />} tone="danger" chip={`${state.customerDebts.length} clientes`} />
                   : <StatCard label="Por Agotarse" value={lowStockCount.toString()} icon={<AlertTriangle />} tone="danger" chip={`≤ ${state.config.stockMinimo} uds`} />}
@@ -720,15 +722,13 @@ export default function DashboardTabs() {
               placeholder="Nueva categoría..."
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && addCatInput.trim()) {
-                   addCategory(addCatInput.trim());
-                   setAddCatInput('');
+                   addCategory(addCatInput.trim()).then(ok => { if (ok) setAddCatInput(''); });
                 }
               }}
             />
             <Button className="h-11" onClick={() => {
               if (addCatInput.trim()) {
-                 addCategory(addCatInput.trim());
-                 setAddCatInput('');
+                 addCategory(addCatInput.trim()).then(ok => { if (ok) setAddCatInput(''); });
               }
             }}>Añadir</Button>
           </div>
@@ -871,7 +871,7 @@ function ProductoDialog({ open, product, onClose, onRequestDelete }: {
     setImagen(product?.imagen ?? '');
   }, [open, product]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !cost || !price || !quantity) return;
     const datos = {
@@ -879,13 +879,12 @@ function ProductoDialog({ open, product, onClose, onRequestDelete }: {
       cost: Number(cost),
       price: Number(price),
       quantity: Number(quantity),
-      category: category === 'none' ? undefined : category,
+      category: category === 'none' ? '' : category,
       expiryDate: expiryDate || undefined,
       imagen,
     };
-    if (product) updateProduct({ ...product, ...datos });
-    else addProduct(datos);
-    onClose();
+    const ok = product ? await updateProduct({ ...product, ...datos }) : await addProduct(datos);
+    if (ok) onClose();
   };
 
   const margen = Number(price) > 0 && cost !== '' ? ((Number(price) - Number(cost)) / Number(price)) * 100 : null;

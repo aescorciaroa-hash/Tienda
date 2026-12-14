@@ -6,6 +6,7 @@ import type { CustomerDebt } from '../types';
 import { Button } from '@/components/ui/button';
 import { Pill, SearchInput, EmptyState, Eyebrow } from '@/components/ui/kit';
 import { ThemeToggle } from './ThemeToggle';
+import Asistente from './Asistente';
 import { Anotacion, numeroWhatsApp } from './CustomersTab';
 import { cn } from '@/lib/utils';
 
@@ -65,6 +66,7 @@ export default function PortalCliente() {
             <p className="truncate font-heading text-base font-black sm:text-lg">{tienda?.nombreTienda ?? 'Mi Tienda'}</p>
             <p className="truncate text-xs text-muted-foreground">Hola, {nombre} 👋</p>
           </div>
+          {tienda && !error && !cargando && <Asistente perfil="cliente" fiados={conFiados} />}
           <ThemeToggle className="size-10 rounded-xl" />
           <Button variant="outline" size="icon" className="size-10 rounded-xl text-destructive hover:text-destructive" onClick={logout} title="Cerrar sesión">
             <LogOut />

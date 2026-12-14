@@ -220,8 +220,7 @@ function ClienteDialog({ open, cliente, onClose }: { open: boolean; cliente: Cus
     e.preventDefault();
     if (!nombre.trim()) return;
     if (cliente) {
-      updateCustomer(cliente.id, { name: nombre, telefono });
-      onClose();
+      if (await updateCustomer(cliente.id, { name: nombre, telefono })) onClose();
       return;
     }
     setGuardando(true);

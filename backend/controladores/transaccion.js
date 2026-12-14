@@ -1,4 +1,5 @@
 const servicio = require('../servicios/transaccion');
+const atomico = require('../servicios/atomico');
 
 exports.obtenerTransacciones = async (req, res) => {
   res.json(await servicio.listar());
@@ -7,7 +8,7 @@ exports.obtenerTransacciones = async (req, res) => {
 exports.crearTransaccion = async (req, res) => {
   // El número de factura solo lo asigna el sistema al registrar una venta
   const { numeroFactura, ...datos } = req.body;
-  res.status(201).json(await servicio.crear(datos));
+  res.status(201).json(await atomico(() => servicio.crear(datos)));
 };
 
 exports.eliminarTransaccion = async (req, res) => {

@@ -11,7 +11,8 @@ const CATEGORIAS = [
 const itemSchema = new mongoose.Schema({
   productId: { type: mongoose.Schema.Types.ObjectId, ref: 'Producto' },
   name: String, // se guarda el nombre por si luego el producto se borra
-  quantity: Number
+  quantity: Number,
+  price: Number
 }, { _id: false, id: false });
 
 const transaccionSchema = new mongoose.Schema({
@@ -21,6 +22,8 @@ const transaccionSchema = new mongoose.Schema({
   description: { type: String, default: '' },
   date: { type: Date, default: Date.now },
   numeroFactura: String, // solo en ventas, ej. "FAC-000012"
+  amountReceived: Number,
+  change: Number,
   items: { type: [itemSchema], default: undefined }
 }, { toJSON: comoJSON });
 

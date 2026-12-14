@@ -4,8 +4,8 @@ const caja = require('./caja');
 exports.listar = () => Transaccion.find().sort({ date: 1 });
 
 // Registra el movimiento y actualiza el efectivo en caja
-exports.crear = async ({ type, category, amount, description, date, items, numeroFactura }) => {
-  const transaccion = await Transaccion.create({ type, category, amount, description, date, items, numeroFactura });
+exports.crear = async ({ type, category, amount, description, date, items, numeroFactura, amountReceived, change }) => {
+  const transaccion = await Transaccion.create({ type, category, amount, description, date, items, numeroFactura, amountReceived, change });
   await caja.mover(type === 'income' ? transaccion.amount : -transaccion.amount);
   return transaccion;
 };

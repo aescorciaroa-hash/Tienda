@@ -50,11 +50,13 @@ exports.devolverInventario = async (lineas = []) => {
 };
 
 // Venta de contado: descuenta el inventario y registra el ingreso (suma a la caja).
-exports.registrar = async (items = []) => {
+exports.registrar = async (items = [], amountReceived) => {
   if (!Array.isArray(items) || items.length === 0) throw error('El carrito está vacío');
 
   const lineas = await exports.descontarInventario(items);
   const total = lineas.reduce((acc, l) => acc + l.producto.price * l.cantidad, 0);
+  const recibido = amountReceived ?? total;
+  if (!Number.isFinite(recibido) || recibido < total) throw error('El efectivo recibido es insuficiente para esta venta.');
   const numeroFactura = await configuracion.tomarNumeroFactura();
 
   return transacciones.crear({
@@ -62,7 +64,9 @@ exports.registrar = async (items = []) => {
     type: 'income',
     category: 'venta',
     amount: total,
+    amountReceived: recibido,
+    change: recibido - total,
     description: `Venta Rápida: ${lineas.length} items`,
-    items: lineas.map((l) => ({ productId: l.producto._id, name: l.producto.name, quantity: l.cantidad }))
+    items: lineas.map((l) => ({ productId: l.producto._id, name: l.producto.name, quantity: l.cantidad, price: l.producto.price }))
   });
 };

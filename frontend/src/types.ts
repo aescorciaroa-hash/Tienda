@@ -29,7 +29,9 @@ export type Transaction = {
   amount: number;
   description: string;
   date: string;
-  items?: { productId: string; name: string; quantity: number }[];
+  amountReceived?: number;
+  change?: number;
+  items?: { productId: string; name: string; quantity: number; price?: number }[];
   numeroFactura?: string;
 };
 

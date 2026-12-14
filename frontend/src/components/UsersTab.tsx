@@ -21,7 +21,7 @@ export function UsersTab() {
 
   const limpiar = () => { setName(''); setUsername(''); setPassword(''); setRole('employee'); setError(''); };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !username || !password) {
       setError('Todos los campos son obligatorios');
@@ -33,13 +33,13 @@ export function UsersTab() {
       return;
     }
 
-    addUser({
+    if (!await addUser({
       id: 'u' + Date.now(),
       name,
       username,
       password,
       role
-    });
+    })) return;
 
     limpiar();
     setIsAddOpen(false);
@@ -164,7 +164,7 @@ export function UsersTab() {
         isSelf={editing?.id === state.currentUser?.id}
         usernameTaken={(username) => state.users.some(u => u.username === username && u.id !== editing?.id)}
         onClose={() => setEditing(null)}
-        onSave={(u) => { updateUser(u); setEditing(null); }}
+        onSave={async (u) => { if (await updateUser(u)) setEditing(null); }}
       />
     </div>
   );

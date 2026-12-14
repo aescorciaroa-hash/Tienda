@@ -41,6 +41,7 @@ export default function FastSale() {
   const [selectedProduct, setSelectedProduct] = useState<typeof state.inventory[0] | null>(null);
   const [addQuantity, setAddQuantity] = useState<string>('1');
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [cobrando, setCobrando] = useState(false);
   const [modoPago, setModoPago] = useState<'efectivo' | 'fiado'>('efectivo');
   const [clienteFiado, setClienteFiado] = useState<string | null>(null);
   const [fiando, setFiando] = useState(false);
@@ -119,6 +120,7 @@ export default function FastSale() {
   };
 
   const handleProcessSale = async () => {
+    if (cobrando || fiando) return;
     if (cart.length === 0) {
       toast.error("El carrito está vacío");
       return;
@@ -130,12 +132,13 @@ export default function FastSale() {
     }
 
     try {
+      setCobrando(true);
       const previo = ticketHTML();
       const venta = await registerSale(cart, received, calculateChange());
       // El ticket impreso lleva el número real que asignó el servidor
       const copiaTicket = venta.numeroFactura ? previo?.split(numeroPrevio).join(venta.numeroFactura) : previo;
       toast.success("Venta procesada con éxito", {
-        description: `Cambio a entregar: $${calculateChange().toLocaleString('es-CO')}`,
+        description: `Cambio a entregar: $${(venta.change ?? calculateChange()).toLocaleString('es-CO')}`,
         action: { label: 'Imprimir ticket', onClick: () => imprimirTicket(copiaTicket) },
         duration: 8000,
       });
@@ -145,6 +148,8 @@ export default function FastSale() {
       setIsCheckoutOpen(false);
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Error al procesar la venta");
+    } finally {
+      setCobrando(false);
     }
   };
 
@@ -430,14 +435,14 @@ export default function FastSale() {
                      <DialogFooter>
                        <Button type="button" variant="outline" onClick={() => setIsCheckoutOpen(false)}>Cancelar</Button>
                        {modoPago === 'fiado' ? (
-                         <Button type="button" onClick={handleFiar} disabled={!clienteFiado || fiando}>
+                         <Button type="button" onClick={handleFiar} disabled={!clienteFiado || fiando || cobrando}>
                            <NotebookPen /> {fiando ? 'Anotando…' : 'Anotar en el cuaderno'}
                          </Button>
                        ) : (
                          <Button
                            type="button"
                            onClick={handleProcessSale}
-                           disabled={calculateChange() < 0 || !amountReceived}
+                           disabled={cobrando || fiando || calculateChange() < 0 || !amountReceived}
                          >
                            Confirmar Pago
                          </Button>

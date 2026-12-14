@@ -1,4 +1,4 @@
-// Cliente para la API del backend (Express + MongoDB).
+// Cliente para la API del backend (Express + MongoDB Atlas).
 // En desarrollo, Vite redirige /api a http://localhost:5000 (ver vite.config.ts).
 const BASE = import.meta.env.VITE_API_URL || '/api';
 const CLAVE_TOKEN = 'tienda_token';

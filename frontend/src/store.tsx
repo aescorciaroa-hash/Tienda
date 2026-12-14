@@ -3,7 +3,7 @@ import { toast } from 'sonner';
 import { StoreState, Product, Transaction, CustomerDebt, CustomerInput, FiadoInput, SupplierDebt, SupplierInput, User, CashClose, Config, CONFIG_INICIAL } from './types';
 import { api, ApiError, token, sesionInvalida } from './api';
 
-// Los datos ahora viven en MongoDB (backend/). Este store los carga desde la API
+// Los datos viven en MongoDB Atlas (a través del backend/). Este store los carga desde la API
 // y expone las mismas funciones que antes, así los componentes no cambian.
 
 const initialState: StoreState = {
@@ -26,35 +26,35 @@ export type CartItem = {
 
 type StoreContextType = {
   state: StoreState;
-  addTransaction: (transaction: Omit<Transaction, 'id'>) => Promise<void>;
-  addProduct: (product: Omit<Product, 'id'>) => Promise<void>;
-  updateProductCategory: (productIds: string[], category: string) => Promise<void>;
-  updateProduct: (product: Product, exito?: string) => Promise<void>;
-  removeProduct: (productId: string) => Promise<void>;
-  removeTransaction: (transactionId: string) => Promise<void>;
+  addTransaction: (transaction: Omit<Transaction, 'id'>) => Promise<boolean>;
+  addProduct: (product: Omit<Product, 'id'>) => Promise<boolean>;
+  updateProductCategory: (productIds: string[], category: string) => Promise<boolean>;
+  updateProduct: (product: Product, exito?: string) => Promise<boolean>;
+  removeProduct: (productId: string) => Promise<boolean>;
+  removeTransaction: (transactionId: string) => Promise<boolean>;
   registerSale: (cart: CartItem[], amountReceived: number, change: number) => Promise<Transaction>;
   addCustomer: (datos: CustomerInput) => Promise<CustomerDebt>;
   fiar: (customerId: string, fiado: FiadoInput) => Promise<CustomerDebt>;
   abonar: (customerId: string, amount: number) => Promise<void>;
-  addSupplier: (datos: SupplierInput) => Promise<void>;
-  addSupplierPurchase: (supplierId: string, amount: number, descripcion?: string) => Promise<void>;
-  updateCustomer: (customerId: string, datos: { name: string; telefono?: string }) => Promise<void>;
-  removeCustomer: (customerId: string) => Promise<void>;
-  updateSupplier: (supplierId: string, datos: SupplierInput) => Promise<void>;
-  removeSupplier: (supplierId: string) => Promise<void>;
+  addSupplier: (datos: SupplierInput) => Promise<boolean>;
+  addSupplierPurchase: (supplierId: string, amount: number, descripcion?: string) => Promise<boolean>;
+  updateCustomer: (customerId: string, datos: { name: string; telefono?: string }) => Promise<boolean>;
+  removeCustomer: (customerId: string) => Promise<boolean>;
+  updateSupplier: (supplierId: string, datos: SupplierInput) => Promise<boolean>;
+  removeSupplier: (supplierId: string) => Promise<boolean>;
   closeRegister: (efectivoContado: number, nuevaBase: number) => Promise<CashClose>;
-  addCategory: (category: string) => Promise<void>;
-  removeCategory: (category: string) => Promise<void>;
+  addCategory: (category: string) => Promise<boolean>;
+  removeCategory: (category: string) => Promise<boolean>;
   login: (username: string, password: string, recordar?: boolean) => Promise<void>;
   iniciarSesion: (token: string, usuario: User, recordar?: boolean) => Promise<void>;
   refrescarSesion: () => Promise<void>;
   logout: () => void;
-  addUser: (user: User) => Promise<void>;
-  removeUser: (userId: string) => Promise<void>;
-  updateUser: (user: User) => Promise<void>;
+  addUser: (user: User) => Promise<boolean>;
+  removeUser: (userId: string) => Promise<boolean>;
+  updateUser: (user: User) => Promise<boolean>;
   updateConfig: (cambios: Partial<Config>) => Promise<void>;
   guardarAcceso: (customerId: string, datos: { username: string; password?: string }) => Promise<void>;
-  quitarAcceso: (customerId: string) => Promise<void>;
+  quitarAcceso: (customerId: string) => Promise<boolean>;
 };
 
 const StoreContext = createContext<StoreContextType | undefined>(undefined);
@@ -105,23 +105,33 @@ export const StoreProvider = ({ children }: { children: ReactNode }) => {
   const recargar = useCallback(async (usuario: User | null) => {
     if (!usuario) return;
     const datos = await cargarDatos(usuario);
-    setState(prev => ({ ...prev, ...datos }));
+    setState(prev => prev.currentUser?.id === usuario.id ? { ...prev, ...datos } : prev);
   }, []);
+
+  const actualizarTrasGuardar = async () => {
+    try { await recargar(state.currentUser); }
+    catch (e) {
+      if (sesionInvalida(e)) logout();
+      toast.warning('Se guardó el cambio, pero no se pudo actualizar la vista. Recarga la página antes de repetirlo.');
+    }
+  };
 
   // Ejecuta una acción contra la API y vuelve a cargar los datos.
   // Si falla, muestra el error; si la sesión venció, cierra sesión.
   const ejecutar = async (accion: () => Promise<unknown>, exito?: string) => {
     try {
       await accion();
-      await recargar(state.currentUser);
+      await actualizarTrasGuardar();
       if (exito) toast.success(exito);
+      return true;
     } catch (e) {
       if (sesionInvalida(e)) {
         logout();
         toast.error(e instanceof ApiError && e.status !== 401 ? e.message : 'Tu sesión venció, vuelve a iniciar sesión');
-        return;
+        return false;
       }
       toast.error(e instanceof Error ? e.message : 'Error inesperado');
+      return false;
     }
   };
 
@@ -175,11 +185,12 @@ export const StoreProvider = ({ children }: { children: ReactNode }) => {
     ejecutar(() => api.delete(`/transacciones/${transactionId}`), 'Transacción eliminada');
 
   // A diferencia de las demás, esta lanza el error para que la pantalla de venta lo muestre
-  const registerSale = async (cart: CartItem[], _amountReceived: number, _change: number): Promise<Transaction> => {
+  const registerSale = async (cart: CartItem[], amountReceived: number, _change: number): Promise<Transaction> => {
     const transaccion = await api.post<Transaction>('/ventas', {
+      amountReceived,
       items: cart.map(c => ({ productId: c.product.id, quantity: c.quantity }))
     });
-    await recargar(state.currentUser).catch(() => {});
+    await actualizarTrasGuardar();
     return transaccion;
   };
 
@@ -187,7 +198,7 @@ export const StoreProvider = ({ children }: { children: ReactNode }) => {
   const conError = async <T,>(accion: () => Promise<T>, exito: string): Promise<T> => {
     try {
       const r = await accion();
-      await recargar(state.currentUser).catch(() => {});
+      await actualizarTrasGuardar();
       toast.success(exito);
       return r;
     } catch (e) {
@@ -232,7 +243,7 @@ export const StoreProvider = ({ children }: { children: ReactNode }) => {
   // Lanza el error para que la ventana de cierre lo muestre y no se cierre
   const closeRegister = async (efectivoContado: number, nuevaBase: number): Promise<CashClose> => {
     const cierre = await api.post<CashClose>('/caja/cierre', { efectivoContado, nuevaBase });
-    await recargar(state.currentUser).catch(() => {});
+    await actualizarTrasGuardar();
     return cierre;
   };
 
@@ -264,7 +275,7 @@ export const StoreProvider = ({ children }: { children: ReactNode }) => {
       }
       throw e;
     }
-    await recargar(state.currentUser).catch(() => {});
+    await actualizarTrasGuardar();
     toast.success('Configuración guardada');
   };
 

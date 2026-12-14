@@ -2,14 +2,14 @@
 
 Punto de venta, inventario, clientes fiados, proveedores, finanzas y usuarios.
 
-- **backend/**: API con Express + MongoDB (Mongoose)
+- **backend/**: API con Express + MongoDB Atlas (Mongoose)
 - **frontend/**: React + Vite + Tailwind
 
 ## Estructura
 
 ```
 backend/
-  server.js        Arranque de Express y conexión a MongoDB
+  server.js        Arranque de Express y conexión a MongoDB Atlas
   middleware/      auth.js (token JWT y permisos por rol)
   modelos/         Producto, Categoria, Transaccion, Cliente, Proveedor, Usuario, Caja
   rutas/           Endpoints de cada recurso (/api/...)
@@ -23,13 +23,14 @@ frontend/
 
 ## Cómo ejecutar
 
-Requisitos: Node.js y MongoDB corriendo en `localhost:27017`.
+Requisitos: Node.js y una base de datos en **MongoDB Atlas** (la IP del equipo debe estar
+autorizada en Atlas → Security → Network Access).
 
 ```bash
 # 1) Backend (puerto 5000)
 cd backend
 npm install
-copy .env.example .env      # y ajusta JWT_SECRET
+copy .env.example .env      # pon tu cadena de Atlas en MONGODB_URI y ajusta JWT_SECRET
 npm start
 
 # 2) Frontend (puerto 3000), en otra terminal

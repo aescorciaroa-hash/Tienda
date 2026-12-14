@@ -13,15 +13,21 @@ if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PRO
 app.use(cors());
 app.use(express.json({ limit: '1mb' })); // 1mb: el logo de la tienda viaja como imagen en texto
 
-// Conexión a la base de datos. Si falla (ej. Atlas no autoriza la IP de este equipo),
-// se explica el motivo y se reintenta sola cada 15 segundos, sin reiniciar el servidor.
+// Conexión a la base de datos en MongoDB Atlas (la cadena va en MONGODB_URI, archivo .env).
+// Si falla (ej. Atlas no autoriza la IP de este equipo), se explica el motivo y se reintenta
+// sola cada 15 segundos, sin reiniciar el servidor.
 // Sin esto, las peticiones esperaban la base de datos y la página se quedaba "cargando".
+if (!process.env.MONGODB_URI) {
+  console.error('Falta MONGODB_URI en backend/.env: pon la cadena de conexión de MongoDB Atlas (mongodb+srv://...).');
+  process.exit(1);
+}
 mongoose.set('bufferCommands', false);
+mongoose.set('transactionAsyncLocalStorage', true);
 let preparado = false;
 async function conectar() {
   try {
-    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/Tienda', { serverSelectionTimeoutMS: 10000 });
-    console.log('Conectado a MongoDB');
+    await mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 10000 });
+    console.log('Conectado a MongoDB Atlas');
     if (!preparado) {
       await crearPlanesIniciales();
       await crearSuperadmin();
@@ -31,7 +37,7 @@ async function conectar() {
     const porIp = /whitelist|IP that isn't|ip access list/i.test(err.message);
     console.error(porIp
       ? 'No se pudo conectar a MongoDB Atlas: la IP de este equipo no está autorizada. Agrégala en Atlas → Security → Network Access. Reintentando en 15 s…'
-      : `No se pudo conectar a MongoDB (${err.message.slice(0, 160)}). Reintentando en 15 s…`);
+      : `No se pudo conectar a MongoDB Atlas (${err.message.slice(0, 160)}). Reintentando en 15 s…`);
     await mongoose.disconnect().catch(() => {});
     setTimeout(conectar, 15000);
   }
@@ -47,6 +53,7 @@ app.use('/api', (req, res, next) => {
 // Rutas públicas: login y buscador de productos en tiendas cercanas
 app.use('/api/auth', require('./rutas/auth'));
 app.use('/api/publico', require('./rutas/publico'));
+app.use('/api/asistente', require('./rutas/asistente'));
 
 // Dueño de la plataforma: tiendas, suscripciones y pagos
 app.use('/api/plataforma', verificarToken, permitir('superadmin'), require('./rutas/plataforma'));
