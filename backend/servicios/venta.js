@@ -1,3 +1,4 @@
+// Calcula el cobro y descuenta productos
 const Producto = require('../modelos/Producto');
 const transacciones = require('./transaccion');
 const configuracion = require('./configuracion');

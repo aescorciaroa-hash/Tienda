@@ -1,3 +1,4 @@
+// Entrega el saldo y el catálogo
 const Usuario = require('../modelos/Usuario');
 const Cliente = require('../modelos/Cliente');
 const Producto = require('../modelos/Producto');

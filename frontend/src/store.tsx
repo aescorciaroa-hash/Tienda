@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState, ReactNode, useEffect, useCallback } from 'react';
+// Comparte datos entre pantallas
+import { createContext, useContext, useState, ReactNode, useEffect, useCallback } from 'react';
 import { toast } from 'sonner';
 import { StoreState, Product, Transaction, CustomerDebt, CustomerInput, FiadoInput, SupplierDebt, SupplierInput, User, CashClose, Config, CONFIG_INICIAL } from './types';
 import { api, ApiError, token, sesionInvalida } from './api';

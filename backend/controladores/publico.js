@@ -1,3 +1,4 @@
+// Atiende búsquedas y registros
 // Buscador público (sin iniciar sesión): "¿quién tiene arroz cerca de mí?"
 const Tienda = require('../modelos/Tienda');
 const Producto = require('../modelos/Producto');

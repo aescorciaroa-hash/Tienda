@@ -1,3 +1,4 @@
+// Define los tipos de datos
 export type Product = {
   id: string;
   name: string;

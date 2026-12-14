@@ -1,5 +1,6 @@
+// Ajustes de la tienda
 import React, { useState } from 'react';
-import { Store, LayoutGrid, Camera, MapPin, Phone, Mail, Plus, ChevronRight, ReceiptText, PackageSearch, Pencil, Eye, Hash, Percent, MessageSquareText, UserRound, Barcode, CalendarClock, HandCoins, Boxes, Globe, Map as MapIcon, Building2, CreditCard, CalendarCheck, Crown, Lock } from 'lucide-react';
+import { Store, LayoutGrid, Camera, MapPin, Phone, Mail, Plus, ChevronRight, ReceiptText, PackageSearch, Pencil, Hash, Percent, MessageSquareText, UserRound, Barcode, CalendarClock, HandCoins, Boxes, Globe, Map as MapIcon, Building2, CreditCard, CalendarCheck, Crown, Lock } from 'lucide-react';
 import { useStore } from '../store';
 import { Config, formatoFactura } from '../types';
 import { Button } from '@/components/ui/button';

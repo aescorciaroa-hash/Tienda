@@ -1,8 +1,9 @@
+// Busca productos cercanos
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   ArrowLeft, ArrowRight, Crosshair, Footprints, Loader2, LogIn, MapPin, MessageCircle, Navigation, Package,
-  PackageSearch, Search, Sparkles, Store, Trophy, TrendingDown, X,
+  PackageSearch, Search, Store, Trophy, TrendingDown, X,
 } from 'lucide-react';
 import { api } from '../api';
 import { Button } from '@/components/ui/button';

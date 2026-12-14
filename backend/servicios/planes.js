@@ -1,3 +1,4 @@
+// Define qué incluye cada plan
 const Plan = require('../modelos/Plan');
 const Tienda = require('../modelos/Tienda');
 

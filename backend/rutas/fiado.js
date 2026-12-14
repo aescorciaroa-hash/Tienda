@@ -1,3 +1,4 @@
+// Ventas fiadas
 const express = require('express');
 const router = express.Router();
 const { obtenerResumen, crearCliente, fiar } = require('../controladores/cliente');

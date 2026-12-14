@@ -1,3 +1,4 @@
+// Registra ingresos y gastos
 const Transaccion = require('../modelos/Transaccion');
 const caja = require('./caja');
 

@@ -1,3 +1,4 @@
+// Nombre de la categoría
 const mongoose = require('mongoose');
 const comoJSON = require('./comoJSON');
 const { porTienda } = require('../tenant');

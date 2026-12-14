@@ -1,3 +1,4 @@
+// Revisa datos del producto
 const servicio = require('../servicios/producto');
 const { validarImagen } = require('../servicios/imagen');
 

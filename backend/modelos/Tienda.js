@@ -1,3 +1,4 @@
+// Datos y estado de la tienda
 const mongoose = require('mongoose');
 const comoJSON = require('./comoJSON');
 

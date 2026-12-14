@@ -1,3 +1,4 @@
+// Guarda ajustes y numera facturas
 const Configuracion = require('../modelos/Configuracion');
 
 const EDITABLES = [

@@ -1,3 +1,4 @@
+// Ingresos y gastos
 const express = require('express');
 const router = express.Router();
 const { obtenerTransacciones, crearTransaccion, eliminarTransaccion } = require('../controladores/transaccion');

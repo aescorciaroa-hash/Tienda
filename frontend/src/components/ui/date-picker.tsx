@@ -1,3 +1,4 @@
+// Selector de fecha
 /**
  * Selector de fecha propio (reemplaza el calendario nativo del navegador).
  * Valor en formato "AAAA-MM-DD" (igual que <input type="date">), o "" si está vacío.

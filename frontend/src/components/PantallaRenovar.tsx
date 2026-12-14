@@ -1,3 +1,4 @@
+// Pantalla para renovar el plan
 import { AlertTriangle, LogOut } from 'lucide-react';
 import { useStore } from '../store';
 import { Button } from '@/components/ui/button';

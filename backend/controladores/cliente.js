@@ -1,3 +1,4 @@
+// Recibe fiados y abonos
 const servicio = require('../servicios/cliente');
 const atomico = require('../servicios/atomico');
 const Usuario = require('../modelos/Usuario');

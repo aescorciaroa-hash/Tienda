@@ -1,3 +1,4 @@
+// Guarda y actualiza productos
 const Producto = require('../modelos/Producto');
 
 const opciones = { returnDocument: 'after', runValidators: true };

@@ -1,3 +1,4 @@
+// Registra compras a proveedores
 const Proveedor = require('../modelos/Proveedor');
 const transacciones = require('./transaccion');
 

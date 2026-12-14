@@ -1,3 +1,4 @@
+// Inicio de sesión
 const express = require('express');
 const router = express.Router();
 const { login, yo } = require('../controladores/auth');

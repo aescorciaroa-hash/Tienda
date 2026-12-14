@@ -1,3 +1,4 @@
+// Prepara informes sin usar IA
 const cop = n => '$' + n.toLocaleString('es-CO');
 
 module.exports = function informeChat(d, rol) {

@@ -1,3 +1,4 @@
+// Prepara el recibo
 import { Store } from 'lucide-react';
 import { Config } from '../types';
 

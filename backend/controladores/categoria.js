@@ -1,3 +1,4 @@
+// Recibe nombres de categorías
 const servicio = require('../servicios/categoria');
 
 exports.obtenerCategorias = async (req, res) => {

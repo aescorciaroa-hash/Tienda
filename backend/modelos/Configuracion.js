@@ -1,3 +1,4 @@
+// Ajustes de la tienda
 const mongoose = require('mongoose');
 const comoJSON = require('./comoJSON');
 const { porTienda } = require('../tenant');

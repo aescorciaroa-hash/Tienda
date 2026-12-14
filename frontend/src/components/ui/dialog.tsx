@@ -1,3 +1,4 @@
+// Ventana emergente
 "use client"
 
 import * as React from "react"

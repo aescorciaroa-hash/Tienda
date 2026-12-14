@@ -1,3 +1,4 @@
+// Demostración sin guardar cambios
 /**
  * Demostración interactiva de TODO el sistema para la página de inicio.
  * Funciona de verdad pero sin servidor: todos los módulos comparten el mismo estado.
@@ -8,7 +9,7 @@
 import { useMemo, useState } from 'react';
 import {
   Store, ShoppingCart, Package, BarChart3, Search, Plus, Minus, Trash2, ArrowRight, CheckCircle2,
-  RotateCcw, AlertTriangle, Receipt, TrendingUp, TrendingDown, X, MousePointerClick, Wallet, Boxes,
+  RotateCcw, AlertTriangle, Receipt, TrendingUp, TrendingDown, MousePointerClick, Wallet, Boxes,
   LayoutGrid, HandCoins, Truck, Users, ShieldCheck, MessageCircle,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';

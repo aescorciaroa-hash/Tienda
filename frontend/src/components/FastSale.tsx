@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+// Carrito y cobro
+import { useState } from 'react';
 import { useStore, CartItem } from '../store';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';

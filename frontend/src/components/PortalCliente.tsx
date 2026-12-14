@@ -1,3 +1,4 @@
+// Catálogo y saldo del cliente
 import { useEffect, useMemo, useState } from 'react';
 import { BookOpen, LogOut, MapPin, MessageCircle, Package, PackageSearch, Phone, RefreshCw, ShoppingBag, Store, Wallet } from 'lucide-react';
 import { useStore } from '../store';

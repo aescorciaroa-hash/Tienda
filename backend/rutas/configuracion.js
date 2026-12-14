@@ -1,3 +1,4 @@
+// Ajustes de la tienda
 const express = require('express');
 const router = express.Router();
 const { obtenerConfiguracion, actualizarConfiguracion } = require('../controladores/configuracion');

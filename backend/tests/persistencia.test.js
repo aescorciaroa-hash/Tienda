@@ -1,3 +1,4 @@
+// Comprueba que los datos se conserven
 // Ejecutar con MONGOD_BIN apuntando al ejecutable local. Nunca se usa la URI de .env.
 const test = require('node:test');
 const assert = require('node:assert/strict');

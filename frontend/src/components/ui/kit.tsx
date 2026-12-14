@@ -1,3 +1,4 @@
+// Controles comunes de la tienda
 /**
  * Kit visual "Jade & Lima".
  * Piezas reutilizables para que todas las pantallas se vean coherentes.

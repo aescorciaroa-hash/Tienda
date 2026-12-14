@@ -1,3 +1,4 @@
+// Comprueba la sesión y los permisos
 const jwt = require('jsonwebtoken');
 const Usuario = require('../modelos/Usuario');
 const Tienda = require('../modelos/Tienda');

@@ -1,3 +1,4 @@
+// Organiza las categorías
 const Categoria = require('../modelos/Categoria');
 
 const INICIALES = ['Lácteos', 'Aseo', 'Gaseosas', 'Snacks', 'Panadería', 'Abarrotes', 'Despensa'];

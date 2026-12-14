@@ -1,3 +1,4 @@
+// Limita los intentos
 // Límite de intentos por conexión (sin dependencias). Frena robots y a quien intente adivinar contraseñas.
 // Se guarda en memoria: si el servidor se reinicia, los contadores vuelven a cero (suficiente para un solo servidor).
 

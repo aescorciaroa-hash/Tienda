@@ -1,3 +1,4 @@
+// Comprueba usuario y contraseña
 const bcrypt = require('bcryptjs');
 const Usuario = require('../modelos/Usuario');
 const { firmarToken, revisarTienda } = require('../middleware/auth');

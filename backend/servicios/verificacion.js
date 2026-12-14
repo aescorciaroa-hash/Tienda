@@ -1,3 +1,4 @@
+// Comprueba que el registro sea humano
 // Verificación "no soy un robot" con Cloudflare Turnstile (gratis).
 // Sin llaves propias se usan las llaves de PRUEBA oficiales de Cloudflare: el widget aparece y siempre aprueba.
 // Para protección real, crea un sitio en https://dash.cloudflare.com → Turnstile y pon tus llaves en backend/.env

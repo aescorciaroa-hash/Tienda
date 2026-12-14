@@ -1,3 +1,4 @@
+// Planes y pagos
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { Check, CreditCard, Sparkles, ShieldCheck, Loader2, History, FlaskConical, X, CalendarCheck, Crown } from 'lucide-react';

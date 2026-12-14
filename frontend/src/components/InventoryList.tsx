@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from 'react';
+// Lista productos y cantidades
+import { useState, useMemo } from 'react';
 import { useStore } from '../store';
 import { Product } from '../types';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';

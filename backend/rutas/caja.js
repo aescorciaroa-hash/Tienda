@@ -1,3 +1,4 @@
+// Caja y cierres
 const express = require('express');
 const router = express.Router();
 const { obtenerCaja, obtenerCierres, cerrarCaja } = require('../controladores/caja');

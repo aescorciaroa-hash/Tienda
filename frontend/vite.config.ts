@@ -1,3 +1,4 @@
+// Conecta la interfaz con el servidor en desarrollo
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';

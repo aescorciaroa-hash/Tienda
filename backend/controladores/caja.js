@@ -1,3 +1,4 @@
+// Revisa el cierre de caja
 const Usuario = require('../modelos/Usuario');
 const servicio = require('../servicios/caja');
 const atomico = require('../servicios/atomico');

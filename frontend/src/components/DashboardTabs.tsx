@@ -1,11 +1,12 @@
+// Panel principal de la tienda
 import React, { useState, useEffect, useRef } from 'react';
 import { useStore } from '../store';
-import { Transaction, Product } from '../types';
+import { Product } from '../types';
 import { UsersTab } from './UsersTab';
 import {
-  Package, Users, Truck, AlertTriangle, TrendingUp, TrendingDown, WalletCards, BarChart3, Printer, ShoppingCart, Store,
-  ArrowLeft, ArrowRight, ArrowUpRight, X, Trash2, LogOut, LayoutGrid, HandCoins, Menu, Clock, Receipt, Sparkles,
-  CalendarClock, CheckCircle2, Tags, Shield, Plus, Wallet, Calculator, Settings, type LucideIcon,
+  Package, Users, Truck, AlertTriangle, TrendingUp, TrendingDown, WalletCards, BarChart3, ShoppingCart, Store,
+  ArrowLeft, ArrowRight, ArrowUpRight, X, Trash2, LogOut, LayoutGrid, HandCoins, Menu, Receipt,
+  CalendarClock, CheckCircle2, Shield, Plus, Wallet, Calculator, Settings, type LucideIcon,
   MapPin,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -27,7 +28,7 @@ import { SuppliersTab } from './SuppliersTab';
 import { ReportsTab } from './ReportsTab';
 import { SettingsTab } from './SettingsTab';
 import {
-  BrandMark, Eyebrow, IconTile, Pill, StatCard, Panel, Field, MoneyInput, EmptyState, Segmented, todayLabel, useChartTheme,
+  BrandMark, Eyebrow, IconTile, Pill, StatCard, Panel, Field, MoneyInput, EmptyState, todayLabel, useChartTheme,
 } from '@/components/ui/kit';
 import { cn } from '@/lib/utils';
 
@@ -59,12 +60,9 @@ const ALL_ITEMS = NAV.flatMap(g => g.items);
 const HERO_IMAGE = 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80';
 
 export default function DashboardTabs() {
-  const { state, updateProductCategory, updateProduct, removeProduct, removeTransaction, addCategory, removeCategory, logout } = useStore();
+  const { state, removeProduct, removeTransaction, addCategory, removeCategory, logout } = useStore();
   const [mainView, setMainView] = useState<'menu' | 'pos' | 'dashboard'>(state.currentUser?.role === 'employee' ? 'pos' : 'menu');
   const [activeTab, setActiveTab] = useState<TabId>('home');
-  const [inventorySearch, setInventorySearch] = useState('');
-  const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
-  const [newCategory, setNewCategory] = useState('');
   const [showCategorySettings, setShowCategorySettings] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [showAddProduct, setShowAddProduct] = useState(false);
@@ -109,10 +107,6 @@ export default function DashboardTabs() {
 
 
   const totalCustomerDebt = state.customerDebts.reduce((acc, d) => acc + d.amount, 0);
-  const totalSupplierDebt = state.supplierDebts.reduce((acc, d) => acc + d.amount, 0);
-
-  // KPIs
-  const totalInventoryValue = state.inventory.reduce((acc, item) => acc + (item.cost * item.quantity), 0);
 
   // Daily Margin
   const todayTransactions = state.transactions.filter(t => {
@@ -133,18 +127,6 @@ export default function DashboardTabs() {
     const expDate = new Date(item.expiryDate);
     return expDate <= weekFromNow;
   });
-
-  const filteredInventory = state.inventory.filter(item =>
-    item.name.toLowerCase().includes(inventorySearch.toLowerCase()) ||
-    (item.category && item.category.toLowerCase().includes(inventorySearch.toLowerCase()))
-  );
-
-  const inventoryByCategory = filteredInventory.reduce((acc, item) => {
-    const cat = item.category || 'Sin Categoría';
-    if (!acc[cat]) acc[cat] = [];
-    acc[cat].push(item);
-    return acc;
-  }, {} as Record<string, typeof state.inventory>);
 
   const firstName = state.currentUser?.name?.split(' ')[0] || 'Usuario';
   const roleLabel = state.currentUser?.role === 'admin' ? 'Administrador' : 'Empleado';

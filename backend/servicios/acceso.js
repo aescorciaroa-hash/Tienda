@@ -1,3 +1,4 @@
+// Da o quita acceso a clientes
 const bcrypt = require('bcryptjs');
 const Usuario = require('../modelos/Usuario');
 const Cliente = require('../modelos/Cliente');

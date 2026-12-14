@@ -1,3 +1,4 @@
+// Renueva planes y procesa pagos
 // Suscripción de las tiendas: precios, pagos en línea (Wompi) y registro automático de pagos.
 const crypto = require('node:crypto');
 const Tienda = require('../modelos/Tienda');

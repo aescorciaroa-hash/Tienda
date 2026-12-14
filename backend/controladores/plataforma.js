@@ -1,3 +1,4 @@
+// Recibe cambios de tiendas y planes
 const servicio = require('../servicios/plataforma');
 
 exports.listar = async (req, res) => res.json(await servicio.listar());

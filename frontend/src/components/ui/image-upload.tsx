@@ -1,3 +1,4 @@
+// Subida de imágenes
 import * as React from "react"
 import { ImagePlus, RefreshCw, Trash2 } from "lucide-react"
 

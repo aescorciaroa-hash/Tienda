@@ -1,3 +1,4 @@
+// Recibe ingresos y gastos
 const servicio = require('../servicios/transaccion');
 const atomico = require('../servicios/atomico');
 

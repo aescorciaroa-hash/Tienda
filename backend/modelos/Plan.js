@@ -1,3 +1,4 @@
+// Precio y límites del plan
 const mongoose = require('mongoose');
 const comoJSON = require('./comoJSON');
 

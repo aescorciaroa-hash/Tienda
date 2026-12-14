@@ -1,3 +1,4 @@
+// Chat con Claude e informes
 const router = require('express').Router();
 const { verificarToken, permitir } = require('../middleware/auth');
 const limitar = require('../middleware/limite');

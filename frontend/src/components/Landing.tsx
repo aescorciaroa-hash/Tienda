@@ -1,11 +1,11 @@
+// Página de inicio
 import React, { useEffect, useState } from 'react';
 import { api } from '../api';
 import type { Plan } from '../types';
 import { TarjetaPlan } from './Suscripcion';
 import {
-  Store, ShieldCheck, BarChart3, ArrowRight, CheckCircle2, ShoppingCart, Zap, LayoutGrid, Settings, Search, Package,
-  Star, ArrowUpRight, Menu, X, MapPin, Clock, Phone, Mail, Send, Instagram, Facebook, Youtube, PlayCircle,
-  TrendingUp, AlertTriangle, Minus, Plus,
+  Store, ShieldCheck, BarChart3, ArrowRight, ShoppingCart, Zap, Search,
+  Star, ArrowUpRight, Menu, X, MapPin, Clock, Phone, Mail, Send, Instagram, Facebook, Youtube,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';

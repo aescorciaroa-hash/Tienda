@@ -1,3 +1,4 @@
+// Detalles de cada movimiento
 const mongoose = require('mongoose');
 const comoJSON = require('./comoJSON');
 const { porTienda } = require('../tenant');

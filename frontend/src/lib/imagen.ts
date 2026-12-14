@@ -1,3 +1,4 @@
+// Ajusta el tamaño de las fotos
 export const TIPOS_IMAGEN = ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml'];
 
 /**

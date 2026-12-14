@@ -1,3 +1,4 @@
+// Separa los datos de cada tienda
 // Multi-tienda: cada petición corre "dentro" de una tienda y todas las consultas
 // a los modelos de tienda se filtran solas por esa tienda. Así es imposible que
 // una tienda vea o modifique datos de otra por un olvido en el código.

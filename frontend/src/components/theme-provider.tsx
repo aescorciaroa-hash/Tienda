@@ -1,3 +1,4 @@
+// Aplica el tema elegido
 import { createContext, useContext, useEffect, useState } from "react"
 
 type Theme = "dark" | "light" | "system"

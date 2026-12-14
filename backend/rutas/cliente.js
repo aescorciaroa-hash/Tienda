@@ -1,3 +1,4 @@
+// Clientes y abonos
 const express = require('express');
 const router = express.Router();
 const { obtenerClientes, crearCliente, abonar, actualizarCliente, eliminarCliente, guardarAcceso, quitarAcceso } = require('../controladores/cliente');

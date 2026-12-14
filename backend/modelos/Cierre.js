@@ -1,3 +1,4 @@
+// Resumen del cierre de caja
 const mongoose = require('mongoose');
 const comoJSON = require('./comoJSON');
 const { porTienda } = require('../tenant');

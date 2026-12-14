@@ -1,3 +1,4 @@
+// Elige a quién fiar
 import { useState } from 'react';
 import { Check, UserPlus, AlertTriangle } from 'lucide-react';
 import { useStore } from '../store';

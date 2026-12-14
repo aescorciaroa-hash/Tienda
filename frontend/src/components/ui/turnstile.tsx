@@ -1,3 +1,4 @@
+// Verificación contra robots
 import * as React from "react"
 
 declare global {

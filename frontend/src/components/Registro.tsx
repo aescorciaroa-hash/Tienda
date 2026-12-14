@@ -1,3 +1,4 @@
+// Registro de tiendas
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, Gift, Loader2, ShieldCheck, Store, UserRound } from 'lucide-react';
 import { api } from '../api';

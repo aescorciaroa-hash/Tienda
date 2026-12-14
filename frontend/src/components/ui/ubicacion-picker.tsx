@@ -1,3 +1,4 @@
+// Selector de ubicación
 import * as React from "react"
 import { Crosshair, MapPin, Loader2, X } from "lucide-react"
 

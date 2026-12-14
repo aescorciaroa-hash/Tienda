@@ -1,3 +1,4 @@
+// Responde sobre pagos del plan
 const servicio = require('../servicios/suscripcion');
 const { tiendaActual } = require('../tenant');
 

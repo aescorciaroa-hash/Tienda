@@ -1,3 +1,4 @@
+// Página pública y avisos de pago
 const express = require('express');
 const router = express.Router();
 const { buscar, planes, registro, webhookWompi } = require('../controladores/publico');

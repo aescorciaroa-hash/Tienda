@@ -1,3 +1,4 @@
+// Inventario
 const express = require('express');
 const router = express.Router();
 const { obtenerProductos, crearProducto, actualizarProducto, cambiarCategoria, eliminarProducto } = require('../controladores/producto');

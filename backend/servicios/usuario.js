@@ -1,3 +1,4 @@
+// Administra cuentas del personal
 const bcrypt = require('bcryptjs');
 const Usuario = require('../modelos/Usuario');
 const { tiendaActual } = require('../tenant');

@@ -1,3 +1,4 @@
+// Revisa cambios de la tienda
 const servicio = require('../servicios/configuracion');
 const atomico = require('../servicios/atomico');
 const Tienda = require('../modelos/Tienda');

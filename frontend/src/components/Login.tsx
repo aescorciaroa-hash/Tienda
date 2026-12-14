@@ -1,3 +1,4 @@
+// Inicio de sesión
 import React, { useState } from 'react';
 import { useStore } from '../store';
 import { Input } from '@/components/ui/input';

@@ -1,3 +1,4 @@
+// Revisa datos del personal
 const servicio = require('../servicios/usuario');
 
 exports.obtenerUsuarios = async (req, res) => {

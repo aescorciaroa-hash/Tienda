@@ -1,3 +1,4 @@
+// Recibe compras y datos del proveedor
 const servicio = require('../servicios/proveedor');
 const atomico = require('../servicios/atomico');
 

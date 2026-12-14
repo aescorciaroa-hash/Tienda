@@ -1,7 +1,7 @@
-import React, { useMemo } from 'react';
+// Muestra informes y gráficos
 import { useStore } from '../store';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, AreaChart, Area, PieChart, Pie, Cell } from 'recharts';
-import { BarChart3, Download, TrendingUp, Package, DollarSign, Lightbulb, AlertTriangle, PieChart as PieIcon, Trophy } from 'lucide-react';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
+import { BarChart3, Download, Package, Lightbulb, AlertTriangle, PieChart as PieIcon, Trophy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Panel, PageIntro, EmptyState, useChartTheme } from '@/components/ui/kit';
 import { cn } from '@/lib/utils';
@@ -206,7 +206,7 @@ export function ReportsTab() {
                       dataKey="value"
                       stroke="none"
                     >
-                      {topCategories.map((entry, index) => (
+                      {topCategories.map((_entry, index) => (
                         <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                       ))}
                     </Pie>

@@ -1,3 +1,4 @@
+// Muestra productos en caja
 import { Package } from 'lucide-react';
 import { Pill } from '@/components/ui/kit';
 import { cn } from '@/lib/utils';

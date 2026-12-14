@@ -1,2 +1,3 @@
+# Indica qué archivos ignorar
 node_modules/
 .env

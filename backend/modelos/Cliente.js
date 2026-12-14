@@ -1,3 +1,4 @@
+// Deuda e historial del cliente
 const mongoose = require('mongoose');
 const comoJSON = require('./comoJSON');
 const { porTienda } = require('../tenant');

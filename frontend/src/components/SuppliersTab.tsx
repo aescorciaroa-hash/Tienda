@@ -1,3 +1,4 @@
+// Muestra proveedores y compras
 import React, { useMemo, useState } from 'react';
 import { useStore } from '../store';
 import type { SupplierDebt, SupplierInput } from '../types';

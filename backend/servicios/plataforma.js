@@ -1,3 +1,4 @@
+// Crea y administra tiendas
 // Lo que hace el dueño de la plataforma: abrir tiendas, cobrar suscripciones y suspender.
 const bcrypt = require('bcryptjs');
 const Tienda = require('../modelos/Tienda');

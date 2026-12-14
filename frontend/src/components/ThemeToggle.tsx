@@ -1,3 +1,4 @@
+// Cambia entre claro y oscuro
 import { Moon, Sun } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"

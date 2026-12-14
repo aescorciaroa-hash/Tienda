@@ -1,3 +1,4 @@
+// Elige los datos para el chat
 const Producto = require('../modelos/Producto');
 const Cliente = require('../modelos/Cliente');
 const Transaccion = require('../modelos/Transaccion');

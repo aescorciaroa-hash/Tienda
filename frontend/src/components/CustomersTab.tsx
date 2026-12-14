@@ -1,10 +1,11 @@
+// Muestra fiados y abonos
 import React, { useMemo, useState } from 'react';
 import { useStore } from '../store';
 import type { CustomerDebt, CustomerHistoryEntry, Product } from '../types';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
-  HandCoins, Plus, Minus, BookOpen, MessageCircle, SearchX, Pencil, Trash2, Phone, Users, Wallet, NotebookPen,
+  Plus, Minus, BookOpen, MessageCircle, SearchX, Pencil, Trash2, Phone, Users, Wallet, NotebookPen,
   Banknote, PackageSearch, X, PenLine, CalendarDays, AlertTriangle, ChevronDown, Receipt, StickyNote, KeyRound, Smartphone, Eye, EyeOff,
 } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogClose } from '@/components/ui/dialog';

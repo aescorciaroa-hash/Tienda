@@ -1,3 +1,4 @@
+// Prueba el chat y los informes
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const express = require('express');

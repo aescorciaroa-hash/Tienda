@@ -1,3 +1,4 @@
+// Recibe el carrito y el pago
 const servicio = require('../servicios/venta');
 const atomico = require('../servicios/atomico');
 

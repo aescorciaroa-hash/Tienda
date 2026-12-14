@@ -1,3 +1,4 @@
+// Categorías
 const express = require('express');
 const router = express.Router();
 const { obtenerCategorias, crearCategoria, eliminarCategoria } = require('../controladores/categoria');

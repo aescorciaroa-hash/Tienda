@@ -1,3 +1,4 @@
+// Calcula deudas y abonos
 const Cliente = require('../modelos/Cliente');
 const transacciones = require('./transaccion');
 const venta = require('./venta');

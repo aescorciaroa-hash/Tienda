@@ -1,3 +1,4 @@
+// Actualiza el efectivo
 const Caja = require('../modelos/Caja');
 
 exports.obtener = async () => (await Caja.findOne()) || Caja.create({ baseEfectivo: 0 });

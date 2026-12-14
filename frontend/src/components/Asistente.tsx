@@ -1,3 +1,4 @@
+// Chat e informes descargables
 import { useEffect, useRef, useState } from 'react'
 import { Bot, Download, FileText, MessageCircle, RotateCcw, Send } from 'lucide-react'
 import { api } from '../api'

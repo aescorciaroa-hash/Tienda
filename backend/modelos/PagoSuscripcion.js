@@ -1,3 +1,4 @@
+// Estado del pago en línea
 const mongoose = require('mongoose');
 const comoJSON = require('./comoJSON');
 

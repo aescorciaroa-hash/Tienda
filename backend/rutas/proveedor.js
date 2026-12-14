@@ -1,3 +1,4 @@
+// Proveedores y compras
 const express = require('express');
 const router = express.Router();
 const { obtenerProveedores, crearProveedor, registrarCompra, actualizarProveedor, eliminarProveedor } = require('../controladores/proveedor');

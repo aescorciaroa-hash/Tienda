@@ -1,3 +1,4 @@
+// Muestra ingresos, gastos y caja
 import React, { useState, useMemo } from 'react';
 import { useStore } from '../store';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -6,7 +7,6 @@ import { Input } from '@/components/ui/input';
 import { TrendingUp, TrendingDown, DollarSign, WalletCards, PlusCircle, MinusCircle, Trash2, Lock, Receipt, Info, History } from 'lucide-react';
 import { toast } from 'sonner';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
-import { Transaction } from '../types';
 import { StatCard, Panel, Pill, SearchInput, EmptyState, Field, MoneyInput, IconTile, Segmented } from '@/components/ui/kit';
 import { cn } from '@/lib/utils';
 import { ShoppingBag, Sparkles, Package, Truck, Zap, Users, MoreHorizontal, type LucideIcon } from 'lucide-react';

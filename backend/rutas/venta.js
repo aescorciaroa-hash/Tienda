@@ -1,3 +1,4 @@
+// Cobro de ventas
 const express = require('express');
 const router = express.Router();
 const { registrarVenta } = require('../controladores/venta');
